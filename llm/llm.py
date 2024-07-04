@@ -45,5 +45,4 @@ class CaptionGen:
                 return "Unexpected response format."
         except ollama.ResponseError as e:
             if e.status_code == 404:
-                await asyncio.to_thread(ollama.pull, "llava:latest")
                 return f"Ollama returned an error:\n\t{e}"
