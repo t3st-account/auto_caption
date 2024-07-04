@@ -6,13 +6,17 @@ from PyQt5.QtWidgets import (QApplication, QWidget, QVBoxLayout,
 from PyQt5.QtGui import QPixmap
 from PyQt5.QtCore import Qt
 
+import base64
+
+
 # Placeholder for the actual image captioning library
 # You need to replace this with the actual implementation
 import time
 
-def generate_caption(image_path, language):
-    time.sleep(2)  # Simulate processing time
-    return f"This is a generated description for the image in {language}."
+def generate_caption(encoded_image, language):
+        time.sleep(2)  # Simulate processing time
+        return f"{encoded_image}"
+        # return f"This is a generated description for the image in {language}."
 
 class MainWindow(QWidget):
     def __init__(self):
@@ -76,18 +80,22 @@ class MainWindow(QWidget):
                                                   "Image Files (*.png *.jpg *.bmp);;All Files (*)", options=options)
         if fileName:
             self.image_path = fileName
+
             pixmap = QPixmap(fileName)
             self.image_label.setPixmap(pixmap.scaled(self.image_label.width(), 
                                                      self.image_label.height(), Qt.KeepAspectRatio))
             self.description_area.setText("")
             self.progress_bar.setValue(0)
 
+            with open(fileName, "rb") as image_file:
+                self.encoded_image = base64.b64encode(image_file.read())
+
     def generate_description(self):
         if hasattr(self, 'image_path'):
             self.progress_bar.setValue(0)
             self.progress_bar.setValue(50)  # Simulate some progress
             language = self.language_selector.currentText()
-            description = generate_caption(self.image_path, language)
+            description = generate_caption(self.encoded_image, language)
             self.description_area.setText(description)
             self.progress_bar.setValue(100)
         else:
@@ -104,3 +112,4 @@ class MainWindow(QWidget):
         else:
             QMessageBox.warning(self, "Warning", "There is no description to save.")
 
+    
