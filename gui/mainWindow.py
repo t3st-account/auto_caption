@@ -7,22 +7,14 @@ from PyQt5.QtGui import QPixmap
 from PyQt5.QtCore import Qt
 
 import base64
+import llm.llm as L
 
-
-# Placeholder for the actual image captioning library
-# You need to replace this with the actual implementation
-import time
-
-def generate_caption(encoded_image, language):
-        time.sleep(2)  # Simulate processing time
-        return f"{encoded_image}"
-        # return f"This is a generated description for the image in {language}."
 
 class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
         self.initUI()
-    
+        self.llava = L.CaptionGen()
     def initUI(self):
         # Main layout
         layout = QVBoxLayout()
@@ -95,7 +87,7 @@ class MainWindow(QWidget):
             self.progress_bar.setValue(0)
             self.progress_bar.setValue(50)  # Simulate some progress
             language = self.language_selector.currentText()
-            description = generate_caption(self.encoded_image, language)
+            description = self.llava.generate_caption(self.encoded_image, language)
             self.description_area.setText(description)
             self.progress_bar.setValue(100)
         else:
